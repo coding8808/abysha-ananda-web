@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abysha Ananda - Home Visit Terapi Anak</title>
+    <!-- Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Swiper CSS for carousel -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    
+    <style>
+        :root {
+            --primary-color: #52A8C4; /* blue-400 */
+            --secondary-color: #a7f3d0; /* Green-200 */
+            --accent-color: #fcd34d; /* Amber-300 */
+            --text-dark: #1f2937; /* Gray-800 */
+            --text-light: #f9fafb; /* Gray-50 */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--text-light);
+            scroll-behavior: smooth;
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #0c4a6e; /* Warna latar belakang biru gelap */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease-in-out;
+            z-index: 9999;
+            opacity: 0; /* Mulai dengan opacity 0 */
+            visibility: hidden;
+        }
+
+        /* Animasi fade in dari bawah */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Animasi fade out ke atas */
+        @keyframes fadeOutUp {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+        
+        #preloader.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        #preloader.animate-in #preloader-logo {
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        #preloader.animate-out #preloader-logo {
+            animation: fadeOutUp 1s ease-in forwards;
+        }
+
+        /* Smooth scroll for sections */
+        .scroll-to-section {
+            scroll-margin-top: 5rem;
+        }
+
+        /* Header awal transparan */
+        #header {
+            background-color: transparent;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Header setelah scroll */
+        #header.header-solid {
+            background-color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Navbar link saat header transparan */
+        #header.navbar-transparent a {
+            color: rgb(64, 132, 242);
+            transition: color 0.3s ease;
+        }
+
+        /* Navbar link hover saat header transparan */
+        #header.navbar-transparent a:hover {
+            color: hwb(25 38% 2%); 
+            }
+
+        /* Tombol booking saat header transparan */
+        #header.navbar-transparent .booking-btn {
+            background-color: white;
+            color: #3b82f6; /* biru */
+        }
+        #header.navbar-transparent .booking-btn:hover {
+            background-color: #f1f5f9; /* abu muda */
+        }
+
+        /* Parallax effect on hero section */
+        #hero {
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Animations for sections */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 1s ease-out;
+        }
+
+        .animate-on-scroll.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Sticky header */
+        .header-sticky {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        /* Hover effects */
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Scrollbar styles */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+        
+        .blog-hero-image {
+            background-size: cover;
+            background-position: center;
+            height: 50vh;
+        }
+
+        /* Swiper carousel customization */
+        .swiper-container {
+            width: 100%;
+            height: 100%;
+            padding-bottom: 50px;
+        }
+        .swiper-slide {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .swiper-button-next, .swiper-button-prev {
+            color: var(--primary-color);
+        }
+        .swiper-pagination-bullet-active {
+            background: var(--primary-color) !important;
+        }
+        .text-outline-white {
+            -webkit-text-stroke: 0.5px white;
+        }
+
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <!-- Logo Anda -->
+        <!-- URL logo diambil dari kode sebelumnya -->
+        <!-- Ukuran logo diubah menjadi h-32 untuk membuatnya lebih besar -->
+        <img id="preloader-logo" src="https://lh3.googleusercontent.com/pw/AP1GczOl8rDm5eyh0xIkaSUs5WKk2KmSlEB2f1qVeQVglSe98uG1BeZ7l4R0Pp-x1J8J_3dSLesmX-NLoyiE2nBrDsaEvio14FWV9zBaTNGFnozScpt4Dm8m7poqpgWPug9OVHFP0aKUi9JEs7qG_Diu-nU=w878-h878-s-no-gm?authuser=0" alt="Preloader Logo" class="h-52">
+    </div>
+    
+    <!-- Header -->
+    <header id="header" class="header-base fixed w-full top-0 left-0 z-50 transition-all duration-300 navbar-transparent">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo link will always return to home -->
+            <a href="#home" onclick="showPage('home')" class="flex items-center gap-2">
+                <!-- URL logo diambil dari kode asli Anda -->
+                <img src="https://lh3.googleusercontent.com/pw/AP1GczOl8rDm5eyh0xIkaSUs5WKk2KmSlEB2f1qVeQVglSe98uG1BeZ7l4R0Pp-x1J8J_3dSLesmX-NLoyiE2nBrDsaEvio14FWV9zBaTNGFnozScpt4Dm8m7poqpgWPug9OVHFP0aKUi9JEs7qG_Diu-nU=w878-h878-s-no-gm?authuser=0" alt="Logo Abysha Ananda" class="h-10">
+                <span class="font-bold text-2xl text-blue-400">Abysha Ananda</span>
+            </a>
+            
+            <!-- Desktop Menu -->
+            <ul class="hidden md:flex space-x-6 lg:space-x-8 items-center text-gray-700 font-medium">
+                <li><a href="#hero" class="hover:text-blue-500 transition-colors" onclick="returnToHomeAndScroll('hero')">Beranda</a></li>
+                <li><a href="#layanan" class="hover:text-blue-500 transition-colors" onclick="returnToHomeAndScroll('layanan')">Layanan</a></li>
+                <li><a href="#kenapa-kami" class="hover:text-blue-500 transition-colors" onclick="returnToHomeAndScroll('kenapa-kami')">Kenapa Pilih Kami</a></li>
+                <li><a href="#testimoni" class="hover:text-blue-500 transition-colors" onclick="returnToHomeAndScroll('testimoni')">Testimoni</a></li>
+                <li><a href="#blog" class="hover:text-blue-500 transition-colors" onclick="showPage('blog')">Blog</a></li>
+                <li>
+                    <a href="https://wa.me/6285847372149?text=Halo%2C+saya+ingin+booking+assessment+terapi+anak" target="_blank" class="px-6 py-2 bg-blue-400 text-white rounded-full font-semibold hover:bg-blue-500 transition-colors shadow-md hover:shadow-lg booking-btn bg-blue-400 text-white hover:bg-blue-500">Booking Assessment</a>
+                </li>
+            </ul>
+            
+            <!-- Hamburger Button -->
+            <button id="hamburger-btn" class="md:hidden text-gray-700 text-2xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <ul id="mobile-menu" class="hidden md:hidden bg-white text-gray-700 p-4 border-t-2 border-gray-100 font-medium">
+            <li class="py-2"><a href="#hero" class="block hover:text-blue-500 transition-colors" onclick="returnToHomeAndScroll('hero'); toggleMobileMenu();">Beranda</a></li>
+            <li class="py-2"><a href="#layanan" class="block hover:text-blue-500 transition-colors" onclick="returnToHomeAndScroll('layanan'); toggleMobileMenu();">Layanan</a></li>
+            <li class="py-2"><a href="#kenapa-kami" class="block hover:text-blue-500 transition-colors" onclick="returnToHomeAndScroll('kenapa-kami'); toggleMobileMenu();">Kenapa Pilih Kami</a></li>
+            <li class="py-2"><a href="#testimoni" class="block hover:text-blue-500 transition-colors" onclick="returnToHomeAndScroll('testimoni'); toggleMobileMenu();">Testimoni</a></li>
+            <li class="py-2"><a href="#blog" class="block hover:text-blue-500 transition-colors" onclick="showPage('blog'); toggleMobileMenu();">Blog</a></li>
+            <li class="py-2">
+                <a href="https://wa.me/6285847372149?text=Halo%2C+saya+ingin+booking+assessment+terapi+anak" target="_blank" class="block px-4 py-2 bg-blue-400 text-white text-center rounded-full font-semibold hover:bg-blue-500 transition-colors shadow-md">Booking Assessment</a>
+            </li>
+        </ul>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+        <!-- The landing page, blog list, or blog detail will be rendered here dynamically -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 py-10" id="footer-section">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold text-blue mb-4">Abysha Ananda</h3>
+                    <p class="text-sm">Membantu tumbuh kembang anak melalui terapi yang hangat, personal, dan menyenangkan.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-4">Kontak</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><i class="fab fa-whatsapp mr-2"></i> +62 858-4737-2149</li>
+                        <li><i class="fas fa-envelope mr-2"></i> abyshaananda.therapy@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i> Jakarta, Indonesia</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-4">Layanan</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li>Assessment</li>
+                        <li>Okupasi Terapi</li>
+                        <li>Sensory Integrasi</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-4">Ikuti Kami</h3>
+                    <div class="flex space-x-4 text-xl">
+                        <a href="#" class="hover:text-white transition-colors"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-white transition-colors"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="hover:text-white transition-colors"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-sm">
+                <p>Hak Cipta © 2025 Abysha Ananda. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Floating Icon WhatsApp -->
+    <a href="https://wa.me/6285847372149?text=Halo%2C+saya+ingin+bertanya+tentang+layanan+terapi" target="_blank" class="fixed bottom-6 right-6 z-50 transform transition-transform duration-300 whatsapp-icon-container" aria-label="Hubungi kami via WhatsApp">
+        <div class="bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-colors duration-300">
+            <i class="fab fa-whatsapp fa-2x whatsapp-icon transform transition-transform duration-500"></i>
+        </div>
+    </a>
+    
+    <!-- Swiper JS for carousel functionality -->
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    
+    <script>
+        // --- DATA SETUP ---
+        const articles = [
+            {
+                id: 'memahami-perjalanan-unik',
+                title: 'Memahami Perjalanan Unik: Tumbuh Kembang Anak Berkebutuhan Khusus',
+                summary: 'Seringkali, orang tua khawatir ketika melihat anaknya tidak mencapai tonggak perkembangan pada usia yang sama dengan teman sebayanya. Pada ABK, jalur perkembangannya memang seringkali tidak linier...',
+                image: 'https://lh3.googleusercontent.com/pw/AP1GczMfGOIS9JSIbvU2QfguSRBsKNONFbJSLUtzoZTKSHew6FTDX7GOZrGgARUauOK3v14dat5JSn_Qez-MfS1yAm1snbmOmL4Y10WWneokDGMlmQCa6aQpouIfG04xt7gt3CLQJ-0nTm-KHYyUJ0H2Mm0=w1574-h878-s-no-gm?authuser=0'
+            },
+            {
+                id: 'strategi-pengasuhan-efektif',
+                title: 'Strategi Pengasuhan Efektif untuk Orang Tua Hebat',
+                summary: 'Prediktabilitas adalah sahabat bagi banyak ABK. Rutinitas harian yang konsisten dapat mengurangi kecemasan dan memberikan rasa aman. Buatlah jadwal visual sederhana untuk aktivitas sehari-hari...',
+                image: 'https://lh3.googleusercontent.com/pw/AP1GczPSbGNxeAYOk8o2eBZ8K8AdJupvhBF7wDcLVgaMBx0T4DX1PgRUYNzcLyOmQow1Z11nNlS6EiNsXFBZlei9h4ql65H5qtQAUXwWCFiTG6JSjIvO7b3rqwYGG_p8TJxzVWO_Eshxl95KR44agWAkxjc=w1574-h878-s-no-gm?authuser=0'
+            },
+            {
+                id: 'intervensi-dini-penting',
+                title: 'Pentingnya Intervensi Dini, Terapi, dan Pendidikan yang Tepat',
+                summary: 'Otak anak, terutama pada usia 0-5 tahun, memiliki plastisitas atau kelenturan yang luar biasa. Ini adalah periode emas untuk pembelajaran dan perkembangan...',
+                image: 'https://lh3.googleusercontent.com/pw/AP1GczNlSmXQrD3E4hYwLdb_wIUpuT7GdW_iRdymOmgeOFFQrCzxEd-ySRMjhOXZ6KY-5pbhPiNAsdvRloL-uHs0zR_jThrGpvcgQQDv5l-jREsgQEmIQUA4CPCUEPz1z6HX5q8CabJ4YJzMlnH3sP5U1fM=w1574-h878-s-no-gm?authuser=0'
+            },
+            {
+                id: 'membangun-ekosistem-suportif',
+                title: 'Membangun Ekosistem Suportif di Sekitar Anak',
+                summary: 'Sangat mudah bagi orang tua untuk larut sepenuhnya dalam merawat anak hingga melupakan kebutuhan diri sendiri. Namun, Anda tidak bisa menuang dari cangkir yang kosong...',
+                image: 'https://lh3.googleusercontent.com/pw/AP1GczNI_TkdxYYDy6z2gqI6BsvzlVYeX1F_kRrauf6Rc2KW3L9U64sVJFRyLNiGv1dH5HPGV-BaqdOEkiluN4140S4o0b6V8DPodmMk9_NmTqfiHcioGNOI0LJmZpRKyS27-PSOtvLIu9uwNTs25-RbDMU=w1574-h878-s-no-gm?authuser=0'
+            }
+        ];
+        
+        const fullArticleContent = {
+            'memahami-perjalanan-unik': `
+                <p class="mb-4">Setiap anak adalah anugerah dengan keunikan dan potensi mereka masing-masing. Begitu pula dengan anak-anak berkebutuhan khusus (ABK). Perjalanan tumbuh kembang mereka mungkin memiliki jalur yang berbeda, namun bukan berarti mereka tidak dapat mencapai tonggak perkembangan yang membanggakan. Memahami keunikan ini adalah langkah pertama dan terpenting bagi orang tua dan lingkungan sekitar untuk memberikan dukungan terbaik.</p>
+                <h2 class="text-2xl font-semibold text-gray-800 my-4">Apa Itu Anak Berkebutuhan Khusus?</h2>
+                <p class="mb-4">Anak berkebutuhan khusus adalah anak-anak yang memerlukan penanganan dan pendekatan yang berbeda dalam proses tumbuh kembangnya karena adanya hambatan fisik, mental, intelektual, sosial, atau emosional. Jenisnya sangat beragam, mulai dari gangguan spektrum autisme (ASD), Attention-Deficit/Hyperactivity Disorder (ADHD), Down syndrome, kesulitan belajar spesifik (disleksia, diskalkulia), hingga hambatan sensorik seperti gangguan penglihatan atau pendengaran.</p>
+                <p class="mb-4">Penting untuk diingat bahwa diagnosis bukanlah label yang membatasi, melainkan sebuah petunjuk bagi kita untuk memahami kebutuhan spesifik mereka. Setiap anak, dengan atau tanpa kebutuhan khusus, memiliki kekuatan, kelemahan, dan minat yang unik.</p>
+                <h2 class="text-2xl font-semibold text-gray-800 my-4">Perkembangan yang Berbeda, Bukan Tertunda</h2>
+                <p class="mb-4">Seringkali, orang tua khawatir ketika melihat anaknya tidak mencapai tonggak perkembangan pada usia yang sama dengan teman sebayanya. Pada ABK, jalur perkembangannya memang seringkali tidak linier. Mungkin mereka memerlukan waktu lebih lama untuk menguasai keterampilan tertentu, atau bahkan melompati beberapa tahapan yang dianggap "normal".</p>
+                <p class="mb-4">Alih-alih berfokus pada "keterlambatan", mari kita ubah cara pandang kita untuk melihat "perkembangan unik" mereka. Rayakan setiap pencapaian kecil, sekecil apapun itu. Mungkin hari ini ia berhasil melakukan kontak mata lebih lama, atau mungkin ia bisa mengungkapkan keinginannya dengan satu kata baru. Inilah kemenangan-kemenangan besar dalam perjalanan mereka.</p>
+                <p class="mb-4">Kunci utamanya adalah observasi dan penerimaan. Dengan mengamati anak secara saksama, kita dapat mengenali cara belajar dan berkomunikasi yang paling efektif bagi mereka. Penerimaan yang tulus akan menciptakan fondasi cinta dan keamanan yang mereka butuhkan untuk berani mencoba dan berkembang.</p>
+            `,
+            'strategi-pengasuhan-efektif': `
+                <p class="mb-4">Mengasuh anak berkebutuhan khusus adalah sebuah maraton, bukan lari cepat. Ini adalah perjalanan yang menuntut kesabaran, kreativitas, dan cinta yang luar biasa. Berikut adalah beberapa strategi pengasuhan yang dapat membantu Anda menavigasi perjalanan ini dengan lebih percaya diri dan efektif.</p>
+                <h2 class="text-2xl font-semibold text-gray-800 my-4">Komunikasi: Bangun Jembatan Menuju Dunia Mereka</h2>
+                <p class="mb-4">Banyak anak berkebutuhan khusus memiliki cara berkomunikasi yang unik. Kunci untuk terhubung dengan mereka adalah menemukan jembatan komunikasi yang tepat.Gunakan Bahasa yang Jelas dan Sederhana: Hindari kalimat yang panjang dan kompleks. Gunakan instruksi yang singkat, jelas, dan bertahap.</p>
+                <p class="mb-4">Manfaatkan Bantuan Visual: Gambar, jadwal visual, atau isyarat tubuh bisa sangat membantu mereka memahami rutinitas dan ekspektasi.Validasi Perasaan Mereka: Meskipun mereka mungkin tidak dapat mengungkapkannya dengan kata-kata, perasaan mereka nyata. Akui emosi mereka, baik itu frustrasi, marah, atau senang. "Mama tahu kamu kesal karena mainannya rusak."</p>
+                <p class="mb-4">Rutinitas yang Terstruktur Memberi Rasa Aman: Prediktabilitas adalah sahabat bagi banyak ABK. Rutinitas harian yang konsisten dapat mengurangi kecemasan dan memberikan rasa aman. Buatlah jadwal visual sederhana untuk aktivitas sehari-hari seperti waktu makan, belajar, bermain, dan tidur. Ketika ada perubahan dalam rutinitas, usahakan untuk memberitahu mereka terlebih dahulu jika memungkinkan.</p>
+                <p class="mb-4">Fokus pada Kekuatan dan Bangun Rasa Percaya Diri: Setiap anak memiliki bakat dan kekuatan. Mungkin anak Anda sangat pandai menggambar, memiliki ingatan yang kuat terhadap musik, atau sangat penyayang terhadap binatang. Temukan dan kembangkan kekuatan ini. Memberikan pujian yang spesifik atas usaha dan pencapaian mereka akan membangun fondasi rasa percaya diri yang kokoh. Alih-alih berkata "Anak pintar," cobalah "Wah, Kakak hebat sudah berhasil menyusun balok ini sampai tinggi!"</p>
+                <p class="mb-4">Manajemen Perilaku dengan Pendekatan Positif: Ketika menghadapi perilaku yang menantang, cobalah untuk melihat apa yang ada di baliknya. Apakah mereka lelah, lapar, atau kewalahan dengan stimulasi di sekitarnya? Mengidentifikasi pemicu adalah langkah pertama untuk mencegahnya. Terapkan batasan yang jelas dan konsisten dengan cara yang tenang namun tegas. Berikan penghargaan untuk perilaku positif, sekecil apapun itu.</p>
+            `,
+            'intervensi-dini-penting': `
+                <p class="mb-4">"Semakin dini, semakin baik." Pepatah ini sangat berlaku dalam konteks tumbuh kembang anak berkebutuhan khusus. Intervensi dini, terapi yang sesuai, dan pilihan pendidikan yang tepat adalah pilar-pilar penting yang akan membantu anak mencapai potensi maksimal mereka.</p>
+                <h2 class="text-2xl font-semibold text-gray-800 my-4">Mengapa Intervensi Dini Sangat Krusial?</h2>
+                <p class="mb-4">Otak anak, terutama pada usia 0-5 tahun, memiliki plastisitas atau kelenturan yang luar biasa. Ini adalah periode emas untuk pembelajaran dan perkembangan. Intervensi dini yang dilakukan pada masa ini dapat memberikan dampak signifikan dalam meningkatkan kemampuan kognitif, motorik, bahasa, dan sosial anak. Jangan menunda untuk mencari bantuan profesional jika Anda memiliki kekhawatiran tentang perkembangan anak Anda. Diagnosis dini bukanlah akhir dari segalanya, melainkan awal dari sebuah perjalanan yang lebih terarah.</p>
+                <p class="mb-4">Mengenal Ragam Terapi Pendukung</p>
+                <p class="mb-4">Terapi bukan bertujuan untuk "memperbaiki" anak, melainkan untuk memberikan mereka alat dan keterampilan yang mereka butuhkan untuk berinteraksi dengan dunia secara lebih efektif. Beberapa jenis terapi yang umum diberikan antara lain:
+                <ul>
+                    <li class="list-disc ml-6">Terapi Wicara: Membantu anak mengembangkan kemampuan komunikasi verbal dan non-verbal.</li>
+                    <li class="list-disc ml-6">Terapi Okupasi: Melatih keterampilan motorik halus, kemandirian dalam aktivitas sehari-hari (makan, berpakaian), dan pemrosesan sensorik.</li>
+                    <li class="list-disc ml-6">Terapi Fisik (Fisioterapi): Meningkatkan kekuatan otot, keseimbangan, dan koordinasi motorik kasar.</li>
+                    <li class="list-disc ml-6">Terapi Perilaku: Menggunakan pendekatan seperti Applied Behavior Analysis (ABA) untuk mengajarkan keterampilan baru dan mengurangi perilaku yang tidak diinginkan.</li>
+                </ul>
+                <h2 class="text-2xl font-semibold text-gray-800 my-4">Memilih Jalur Pendidikan yang Tepat</h2>
+                <p class="mb-4">Pendidikan adalah hak setiap anak. Bagi ABK, ada beberapa pilihan jalur pendidikan yang bisa disesuaikan dengan kebutuhan mereka:
+                <ul>
+                    <li class="list-disc ml-6">Sekolah Inklusi: Sekolah reguler yang menerima dan menyediakan dukungan bagi siswa berkebutuhan khusus untuk belajar bersama teman-teman sebayanya.</li>
+                    <li class="list-disc ml-6">Sekolah Luar Biasa (SLB): Sekolah yang dirancang khusus untuk siswa dengan jenis kebutuhan khusus tertentu, dengan guru dan kurikulum yang terspesialisasi.</li>
+                    <li class="list-disc ml-6">Homeschooling: Pendidikan berbasis rumah yang memberikan fleksibilitas tinggi untuk menyesuaikan metode dan materi belajar dengan kecepatan dan gaya belajar anak.</li>
+                </ul>
+                <p class="mt-4">Berkonsultasilah dengan psikolog, terapis, dan pendidik untuk menentukan pilihan terbaik yang sesuai dengan profil unik anak Anda.</p>
+            `,
+            'membangun-ekosistem-suportif': `
+                <p class="mb-4">Tidak ada seorang pun yang bisa menjalani perjalanan ini sendirian. Mengasuh anak berkebutuhan khusus membutuhkan sebuah "desa"—sebuah ekosistem dukungan yang solid dari keluarga, teman, sekolah, dan komunitas. Kekuatan Anda sebagai orang tua juga bergantung pada seberapa baik Anda merawat diri sendiri.</p>
+                <h2 class="text-2xl font-semibold text-gray-800 my-4">Kekuatan Dukungan Keluarga dan Komunitas</h2>
+                <p class="mb-4">Lingkaran terdekat adalah fondasi utama. Edukasi anggota keluarga besar—kakek, nenek, paman, dan bibi—tentang kondisi dan kebutuhan anak Anda. Penerimaan dan pengertian dari mereka akan sangat meringankan beban emosional Anda. Jangan ragu untuk mencari komunitas orang tua dengan anak berkebutuhan khusus. Berbagi pengalaman, tantangan, dan kemenangan dengan mereka yang memahami dapat memberikan kekuatan dan perspektif baru. Komunitas ini bisa menjadi sumber informasi praktis dan dukungan emosional yang tak ternilai.</p>
+                <h2 class="text-2xl font-semibold text-gray-800 my-4">Kolaborasi dengan Sekolah dan Terapis</h2>
+                <p class="mb-4">Anggaplah guru dan terapis anak Anda sebagai mitra dalam satu tim. Jalin komunikasi yang terbuka dan teratur. Sampaikan perkembangan atau tantangan yang Anda amati di rumah, dan sebaliknya, tanyakan apa yang bisa Anda lakukan untuk mendukung program terapi atau pembelajaran di rumah. Kolaborasi yang sinergis antara rumah dan sekolah akan menciptakan lingkungan yang konsisten bagi anak untuk belajar dan berkembang.</p>
+                <h2 class="text-2xl font-semibold text-gray-800 my-4">Jangan Lupakan Diri Anda: Merawat Sang Perawat</h2>
+                <p class="mb-4">Sangat mudah bagi orang tua untuk larut sepenuhnya dalam merawat anak hingga melupakan kebutuhan diri sendiri. Namun, Anda tidak bisa menuang dari cangkir yang kosong. Merawat diri sendiri bukanlah tindakan egois, melainkan sebuah keharusan. Cari Waktu untuk Beristirahat: Mintalah bantuan pasangan, keluarga, atau teman untuk menjaga anak sejenak agar Anda bisa memiliki waktu untuk diri sendiri. Kelola Stres: Temukan cara sehat untuk melepaskan stres, entah itu dengan berolahraga, meditasi, menekuni hobi, atau sekadar menonton film favorit. Akui Perasaan Anda: Tidak apa-apa untuk merasa lelah, sedih, atau frustrasi. Izinkan diri Anda untuk merasakan emosi tersebut tanpa menghakimi. Rayakan Peran Anda: Anda adalah pahlawan dalam cerita anak Anda. Berikan apresiasi pada diri sendiri atas kekuatan, kesabaran, dan cinta tanpa syarat yang telah Anda berikan setiap hari.</p>
+            `
+        };
+
+        const testimonialsData = [
+            { quote: "Setelah 3 bulan terapi, anak saya mulai bisa fokus belajar lebih lama. Terapisnya sabar dan selalu memberi laporan perkembangan.", author: "Ibu Rina" },
+            { quote: "Program sensory integrasinya sangat membantu. Anak saya jadi lebih tenang dan berani mencoba hal baru.", author: "Bapak Andi" },
+            { quote: "Penanganan okupasi terapi di rumah membuat anak saya lebih cepat beradaptasi. Hasilnya jauh lebih baik dari yang saya kira.", author: "Ibu Maya" },
+            { quote: "Tim terapisnya sangat profesional dan ramah. Komunikasi dengan orang tua selalu lancar.", author: "Bapak Taufik" },
+            { quote: "Pendekatan personal sangat terasa. Mereka tidak hanya terapi, tapi juga jadi teman bermain yang menyenangkan bagi anak saya.", author: "Ibu Santi" }
+        ];
+
+        // --- DOM MANIPULATION & PAGE RENDERING ---
+        const mainContent = document.getElementById('main-content');
+        
+        // Renders the landing page
+        function renderHomePage() {
+            mainContent.innerHTML = `
+                <!-- Hero Section (Parallax) -->
+                <section id="hero" class="relative text-center h-screen flex items-center justify-center text-white parallax-bg transition-opacity duration-1000" style="background-image: url('https://lh3.googleusercontent.com/pw/AP1GczNMa4uPQUf4DymLKyW1G8dZ-Vhyb305y5hpt8AcaZaAAvL-Ta-pnEli-PJgAHXWk9pR2HU3j5okEtTZDuTUirSBSMWX8S7iTCTAsgn_nmoqBoRDO-r6FISVOZxwFreVRD_R0qYedd2rCs2G-Iifv_c=w1170-h878-s-no-gm?authuser=0');">
+                    <div class="absolute inset-0 bg-gray-900 bg-opacity-50"></div>
+                    <div class="relative z-10 px-4">
+                        <h1 class="text-3xl md:text-5xl font-bold mb-4 text-blue-500 animate-on-scroll.in-view">Abysha Ananda</h1>
+                        <h2 class="text-xl md:text-3xl font-light mb-6 animate-on-scroll">Layanan Home Visit Terapi Anak Berkebutuhan Khusus</h2>
+                        <p class="text-md md:text-lg max-w-2xl mx-auto mb-8 animate-on-scroll">Membantu tumbuh kembang anak melalui terapi yang hangat, personal, dan menyenangkan – langsung di rumah Anda.</p>
+                        <div class="flex flex-col sm:flex-row justify-center gap-4 animate-on-scroll">
+                            <a href="https://wa.me/6285847372149?text=Halo%2C+saya+ingin+booking+assessment+terapi+anak" target="_blank" class="px-8 py-3 bg-white text-blue-400 font-semibold rounded-full shadow-lg hover:bg-blue-30 transition-colors">Booking Assessment</a>
+                            <a href="https://wa.me/6285847372149?text=Halo%2C+saya+ingin+bertanya+tentang+layanan+terapi" target="_blank" class="px-8 py-3 bg-blue-400 text-white font-semibold rounded-full shadow-lg hover:bg-blue-500 transition-colors">Chat Admin</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Layanan Section -->
+                <section id="layanan" class="py-16 md:py-24 scroll-to-section container mx-auto px-4 md:px-8">
+                    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800 animate-on-scroll">Layanan Kami</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Service Card 1 -->
+                        <div class="bg-white rounded-xl shadow-lg p-8 text-center hover-lift transition-transform animate-on-scroll border border-gray-100">
+                            <div class="h-48 w-full rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                                <img src="https://lh3.googleusercontent.com/pw/AP1GczNwwFxclfych9jPY9oo1YWhZyoTY-XZG_FdsYopYWM4YYhxVUh0uCkuDTE7VMtJLW8rmi0vzvlip9sXAQh_rV5HQQprmJ_zA6GbJEdx64EsrXSScLQIUGO4KR5TuzJ9FYdgyiPEOIL9nLgurkEci4Q=w1574-h878-s-no-gm?authuser=0" alt="Assessment Illustration" class="w-full h-full object-cover rounded-lg">
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2 text-blue-400">Assessment</h3>
+                            <p class="text-gray-600 text-sm">Langkah awal mengenal kebutuhan khusus anak Anda. Tim profesional kami melakukan evaluasi menyeluruh untuk menentukan terapi yang sesuai.</p>
+                        </div>
+                        <!-- Service Card 2 -->
+                        <div class="bg-white rounded-xl shadow-lg p-8 text-center hover-lift transition-transform animate-on-scroll border border-gray-100">
+                            <div class="h-48 w-full rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                                <img src="https://lh3.googleusercontent.com/pw/AP1GczN3IuevXoFnagI51I8Mbd_e8og99iSca2RtmrrhFgCFN6UsYarEco_s5qEfIJ60qmX79xBmaIyfHMBXnXp_k783hvcf0Zn_BtIj2qyy9weYlRQCXadjz0d5cqm1Fa44Pcp4w8oFLl8fDDq28CTGnW4=w1574-h878-s-no-gm?authuser=0" alt="Okupasi Terapi Illustration" class="w-full h-full object-cover rounded-lg">
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2 text-blue-400">Okupasi Terapi</h3>
+                            <p class="text-gray-600 text-sm">Meningkatkan kemampuan motorik halus, koordinasi, dan keterampilan sehari-hari anak agar lebih mandiri.</p>
+                        </div>
+                        <!-- Service Card 3 -->
+                        <div class="bg-white rounded-xl shadow-lg p-8 text-center hover-lift transition-transform animate-on-scroll border border-gray-100">
+                            <div class="h-48 w-full rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                                <img src="https://lh3.googleusercontent.com/pw/AP1GczMSlpOfFCN3LA8XUs4geNhQWVujCcVgSopfAXI-RdI4u1y5BD_JI0cU7qWzDgo6EojXVGXBIJcIkRcES-bvg0mFfAFotkn5KNpzzMPZJy9iUznePTntB0ndQIF3uVbxUhz4bstp95dPg40Ct2jNQvY=w1574-h878-s-no-gm?authuser=0" alt="Sensory Integrasi Illustration" class="w-full h-full object-cover rounded-lg">
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2 text-blue-400">Sensory Integrasi</h3>
+                            <p class="text-gray-600 text-sm">Membantu anak mengolah dan merespons rangsangan sensorik dengan lebih baik, sehingga nyaman dalam beraktivitas.</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Kenapa Pilih Kami Section -->
+                <section id="kenapa-kami" class="bg-blue-30 py-16 md:py-24 scroll-to-section px-4 md:px-8">
+                    <div class="container mx-auto">
+                        <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800 animate-on-scroll">Kenapa Pilih Kami</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 text-center">
+                            <div class="flex flex-col items-center animate-on-scroll">
+                                <div class="bg-white p-6 rounded-full shadow-lg mb-4 text-blue-400 text-3xl transition-transform hover:scale-110"><i class="fas fa-medal"></i></div>
+                                <h4 class="text-lg font-semibold">Terapis berpengalaman dan bersertifikasi</h4>
+                            </div>
+                            <div class="flex flex-col items-center animate-on-scroll">
+                                <div class="bg-white p-6 rounded-full shadow-lg mb-4 text-blue-400 text-3xl transition-transform hover:scale-110"><i class="fas fa-handshake"></i></div>
+                                <h4 class="text-lg font-semibold">Pendekatan personal sesuai kebutuhan anak</h4>
+                            </div>
+                            <div class="flex flex-col items-center animate-on-scroll">
+                                <div class="bg-white p-6 rounded-full shadow-lg mb-4 text-blue-400 text-3xl transition-transform hover:scale-110"><i class="fas fa-brain"></i></div>
+                                <h4 class="text-lg font-semibold">Metode terapi modern & berbasis penelitian</h4>
+                            </div>
+                            <div class="flex flex-col items-center animate-on-scroll">
+                                <div class="bg-white p-6 rounded-full shadow-lg mb-4 text-blue-400 text-3xl transition-transform hover:scale-110"><i class="fas fa-home"></i></div>
+                                <h4 class="text-lg font-semibold">Fleksibel – datang langsung ke rumah</h4>
+                            </div>
+                            <div class="flex flex-col items-center animate-on-scroll">
+                                <div class="bg-white p-6 rounded-full shadow-lg mb-4 text-blue-400 text-3xl transition-transform hover:scale-110"><i class="fas fa-comments"></i></div>
+                                <h4 class="text-lg font-semibold">Komunikasi intens dengan orang tua</h4>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Testimoni Section (Swiper Carousel) -->
+                <section id="testimoni" class="py-16 md:py-24 scroll-to-section container mx-auto px-4 md:px-8 animate-on-scroll">
+                    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800">Apa Kata Mereka</h2>
+                    <div class="swiper-container w-full max-w-4xl mx-auto">
+                        <div id="swiper-wrapper" class="swiper-wrapper">
+                            <!-- Testimonial slides will be dynamically added here by JS -->
+                        </div>
+                        <!-- Add Pagination -->
+                        <div class="swiper-pagination"></div>
+                        <!-- Add Navigation -->
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                    </div>
+                </section>
+
+                <!-- Blog Preview Section -->
+                <section id="blog-preview" class="bg-blue-30 py-16 md:py-24 scroll-to-section px-4 md:px-8">
+                    <div class="container mx-auto">
+                        <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800 animate-on-scroll">Artikel & Tips Tumbuh Kembang Anak</h2>
+                        <div id="blog-preview-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                            <!-- Blog cards will be inserted here by JS -->
+                        </div>
+                        <div class="text-center mt-12 animate-on-scroll">
+                            <a href="#blog" class="px-8 py-3 bg-blue-400 text-white font-semibold rounded-full shadow-lg hover:bg-blue-500 transition-colors" onclick="showPage('blog')">Lihat Semua Artikel</a>
+                        </div>
+                    </div>
+                </section>
+            `;
+            // Call functions to populate dynamic content
+            renderTestimonials();
+            renderBlogPreviews();
+            // Initialize Swiper carousel after the testimonials are rendered
+            setTimeout(() => {
+                new Swiper('.swiper-container', {
+                    loop: true,
+                    spaceBetween: 30,
+                    autoplay: {
+                        delay: 5000,
+                        disableOnInteraction: false,
+                    },
+                    pagination: {
+                        el: '.swiper-pagination',
+                        clickable: true,
+                    },
+                    navigation: {
+                        nextEl: '.swiper-button-next',
+                        prevEl: '.swiper-button-prev',
+                    },
+                    breakpoints: {
+                        640: {
+                            slidesPerView: 1,
+                        },
+                        768: {
+                            slidesPerView: 2,
+                        },
+                        1024: {
+                            slidesPerView: 3,
+                        },
+                    }
+                });
+                // Initialize Intersection Observer for animations
+                document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+            }, 100);
+        }
+
+        // Renders the blog list page
+        function renderBlogListPage() {
+            mainContent.innerHTML = `
+                <section class="py-24 md:py-32 container mx-auto px-4 md:px-8">
+                    <h1 class="text-4xl md:text-5xl font-bold text-center mb-12 text-gray-800">Daftar Artikel</h1>
+                    <div id="blog-list-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Blog cards will be inserted here by JS -->
+                    </div>
+                </section>
+            `;
+            const blogListContainer = document.getElementById('blog-list-container');
+            articles.forEach(article => {
+                blogListContainer.innerHTML += `
+                    <div class="bg-white rounded-xl shadow-lg hover-lift transition-transform flex flex-col overflow-hidden animate-on-scroll">
+                        <div class="w-full h-48 rounded-lg mb-4 overflow-hidden">
+                            <img src="${article.image}" alt="${article.title}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-xl font-semibold mb-2 text-blue-400">${article.title}</h3>
+                            <p class="text-gray-600 text-sm mb-4 flex-grow">${article.summary}</p>
+                            <a href="#blog-detail-${article.id}" class="text-blue-400 font-semibold hover:underline transition-colors mt-auto">Baca Selengkapnya <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Renders a specific blog detail page
+        function renderBlogDetailPage(articleId) {
+            const article = articles.find(a => a.id === articleId);
+            const content = fullArticleContent[articleId];
+
+            if (!article || !content) {
+                mainContent.innerHTML = `<section class="py-24 container mx-auto px-4"><p class="text-center text-xl">Artikel tidak ditemukan.</p></section>`;
+                return;
+            }
+
+            mainContent.innerHTML = `
+                <article class="py-24 md:py-32">
+                    <div class="container mx-auto px-4 md:px-8 max-w-5xl">
+                        <div class="relative rounded-xl overflow-hidden mb-8 blog-hero-image" style="background-image: url('${article.image}');">
+                            <div class="absolute inset-0 bg-gray-900 bg-opacity-30"></div>
+                        </div>
+                        <h1 class="text-3xl md:text-5xl font-bold mb-4 text-gray-800">${article.title}</h1>
+                        <p class="text-gray-500 text-sm mb-8">Diposting: Agustus 2025</p>
+                        <div class="prose lg:prose-lg max-w-none text-gray-700">
+                            ${content}
+                        </div>
+                        <a href="#blog" class="inline-block mt-12 text-blue-400 font-semibold hover:underline transition-colors"><i class="fas fa-arrow-left mr-2"></i>Kembali ke Daftar Artikel</a>
+                    </div>
+                </article>
+            `;
+        }
+        
+        // Main function to manage page view
+        function showPage(page, articleId = null) {
+            const header = document.getElementById('header');
+            const footer = document.getElementById('footer-section');
+            header.classList.remove('header-sticky');
+
+            if (page === 'home') {
+                renderHomePage();
+                footer.classList.remove('hidden');
+            } else if (page === 'blog') {
+                renderBlogListPage();
+                footer.classList.add('hidden');
+                setTimeout(() => {
+                    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+                }, 100);
+            } else if (page === 'blog-detail') {
+                renderBlogDetailPage(articleId);
+                footer.classList.add('hidden');
+                setTimeout(() => {
+                    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+                }, 100);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // New function to return to home page and then scroll
+        function returnToHomeAndScroll(sectionId) {
+            showPage('home');
+            // Use a short delay to ensure the content is rendered before scrolling
+            setTimeout(() => {
+                smoothScrollTo(sectionId);
+            }, 50);
+        }
+
+        // --- DYNAMIC CONTENT POPULATION ---
+        function renderTestimonials() {
+            const swiperWrapper = document.getElementById('swiper-wrapper');
+            if (swiperWrapper) {
+                swiperWrapper.innerHTML = '';
+                testimonialsData.forEach(testimonial => {
+                    swiperWrapper.innerHTML += `
+                        <div class="swiper-slide">
+                            <div class="bg-white rounded-xl shadow-lg p-8 flex flex-col items-center text-center">
+                                <i class="fas fa-quote-left text-blue-400 text-4xl mb-4"></i>
+                                <p class="text-lg md:text-xl font-light text-gray-800 italic mb-4">"${testimonial.quote}"</p>
+                                <p class="font-semibold text-blue-400">- ${testimonial.author}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+        }
+        
+        function renderBlogPreviews() {
+            const blogPreviewContainer = document.getElementById('blog-preview-container');
+            if(blogPreviewContainer) {
+                blogPreviewContainer.innerHTML = '';
+                articles.slice(0, 4).forEach(article => {
+                    blogPreviewContainer.innerHTML += `
+                        <div class="bg-white rounded-xl shadow-lg hover-lift transition-transform flex flex-col overflow-hidden animate-on-scroll border border-gray-100">
+                            <div class="w-full h-48 rounded-lg mb-4 overflow-hidden">
+                                <img src="${article.image}" alt="${article.title}" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col">
+                                <h3 class="text-xl font-semibold mb-2 text-blue-400">${article.title}</h3>
+                                <p class="text-gray-600 text-sm mb-4 flex-grow">${article.summary.slice(0, 100)}...</p>
+                                <a href="#blog-detail-${article.id}" class="text-blue-400 font-semibold hover:underline transition-colors mt-auto">Baca Selengkapnya <i class="fas fa-arrow-right ml-1"></i></a>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+        }
+        
+        // --- GENERAL JS FUNCTIONS ---
+        // Smooth scroll to section
+        function smoothScrollTo(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        // Hamburger menu toggle
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+        if (hamburgerBtn) {
+            hamburgerBtn.addEventListener('click', toggleMobileMenu);
+        }
+
+        // Animasi header transparan -> putih + ganti warna teks
+        window.addEventListener('scroll', () => {
+        const header = document.getElementById('header');
+        if (window.scrollY > 50) {
+            header.classList.add('header-solid');
+            header.classList.remove('navbar-transparent');
+        } else {
+            header.classList.remove('header-solid');
+            header.classList.add('navbar-transparent');
+    }
+});
+
+
+        
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.2
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // --- INITIALIZATION ---
+        window.onload = function () {
+           const preloader = document.getElementById('preloader');
+            
+            // Tampilkan preloader dulu
+            preloader.classList.add('show');
+            preloader.classList.add('animate-in');
+
+            // Setelah animasi 'fade in' selesai, mulai animasi 'fade out'
+            setTimeout(() => {
+                preloader.classList.remove('animate-in');
+                preloader.classList.add('animate-out');
+            }, 3000); // Tunda selama 1 detik setelah fade-in untuk melihat logo
+
+            // Sembunyikan preloader sepenuhnya setelah animasi 'fade out' selesai
+            setTimeout(() => {
+                preloader.style.display = 'none';
+            }, 3000);
+            
+            // Initial page load based on URL hash
+            const hash = window.location.hash.substring(1);
+            if (hash === 'blog') {
+                showPage('blog');
+            } else if (hash.startsWith('blog-detail-')) {
+                const articleId = hash.substring(12);
+                showPage('blog-detail', articleId);
+            } else {
+                showPage('home');
+            }
+        };
+
+        window.onhashchange = function() {
+            const hash = window.location.hash.substring(1);
+            if (hash === 'blog') {
+                showPage('blog');
+            } else if (hash.startsWith('blog-detail-')) {
+                const articleId = hash.substring(12);
+                showPage('blog-detail', articleId);
+            } else if (['hero', 'layanan', 'kenapa-kami', 'testimoni', 'blog-preview', 'home'].includes(hash)) {
+                // Do nothing, the navigation handler already took care of it.
+            } else {
+                showPage('home');
+            }
+        }
+    </script>
+</body>
+</html>
